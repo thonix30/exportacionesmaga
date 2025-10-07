@@ -242,64 +242,95 @@ for ($i = 1; $i < count($rows); $i++) {
         continue;
     }
     
-    try {
-        // Procesar fecha
-        $fecha = $row[2] ?? '';
+    // ============================================
+// PROCESAR CADA FILA DEL EXCEL
+// ============================================
+
+// Saltar filas completamente vacías
+if (empty(array_filter($row))) {
+    continue;
+}
+
+try {
+    // ============================================
+    // PASO 1: LEER LA FECHA DEL EXCEL (índice correcto)
+    // ============================================
+    
+    // IMPORTANTE: Ajusta este índice según tu Excel
+    // Si Fecha está en la columna C, usa $row[2]
+    // Verifica con verificar_excel.php cuál es el índice correcto
+    $fecha = $row[3] ?? '';  // ← AJUSTA ESTE NÚMERO según tu Excel
+    
+    if (empty($fecha)) {
+        throw new Exception("Fecha vacía en la fila");
+    }
+    
+    // ============================================
+    // PASO 2: CONVERTIR FECHA A FORMATO MySQL (Y-m-d)
+    // ============================================
+    
+    if (is_numeric($fecha)) {
+        // Fecha en formato numérico de Excel (ej: 45678)
+        $dateObj = \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($fecha);
+        $fechaFormateada = $dateObj->format('Y-m-d');
+    } else {
+        // Fecha en formato texto (ej: "04-07-2025" o "04/07/2025")
+        $fechaTemp = str_replace('/', '-', trim(strval($fecha)));
         
-        if (empty($fecha)) {
-            throw new Exception("Fecha vacía");
-        }
+        // Intentar parsear la fecha
+        $timestamp = strtotime($fechaTemp);
         
-        // Convertir fecha de Excel a formato MySQL
-        if (is_numeric($fecha)) {
-            // Fecha en formato numérico de Excel
-            $dateObj = \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($fecha);
-            $fechaFormateada = $dateObj->format('Y-m-d');
-        } else {
-            // Fecha en formato texto
-            $fechaTemp = str_replace('/', '-', trim($fecha));
-            $timestamp = strtotime($fechaTemp);
-            
-            if ($timestamp === false) {
+        if ($timestamp === false) {
+            // Si falla, intentar otro formato (DD-MM-YYYY a YYYY-MM-DD)
+            $parts = explode('-', $fechaTemp);
+            if (count($parts) === 3) {
+                // Formato DD-MM-YYYY
+                $fechaFormateada = $parts[2] . '-' . $parts[1] . '-' . $parts[0];
+            } else {
                 throw new Exception("Formato de fecha inválido: $fecha");
             }
-            
+        } else {
             $fechaFormateada = date('Y-m-d', $timestamp);
         }
-        
-        // Validar que la fecha no sea 1970
-        if ($fechaFormateada === '1970-01-01') {
-            throw new Exception("Fecha inválida");
-        }
-        
-        // Ejecutar inserción
-        $resultado = $stmt->execute([
-            trim($row[0] ?? ''),              // nombre_empresa
-            trim($row[1] ?? ''),              // certificado
-            $fechaFormateada,                 // fecha_emision
-            trim($row[3] ?? ''),              // categoria_producto
-            trim($row[4] ?? ''),              // pais_destino
-            trim($row[5] ?? ''),              // producto
-            floatval($row[6] ?? 0),           // peso_neto
-            floatval($row[7] ?? 0),           // valor_fob
-            trim($row[8] ?? ''),              // observaciones
-            trim($row[9] ?? ''),              // destinatario
-            trim($row[10] ?? ''),             // aduana
-            trim($row[11] ?? '')              // emisor
-        ]);
-        
-        if ($resultado) {
-            $insertados++;
-        }
-        
-    } catch (Exception $e) {
-        $errores++;
-        
-        // Guardar solo los primeros 5 errores para no saturar la respuesta
-        if (count($detallesErrores) < 5) {
-            $detallesErrores[] = "Fila " . ($i + 1) . ": " . $e->getMessage();
-        }
     }
+    
+    // Validar que la fecha no sea inválida
+    if ($fechaFormateada === '1970-01-01' || $fechaFormateada === '1969-12-31') {
+        throw new Exception("Fecha inválida: $fecha");
+    }
+    
+    // ============================================
+    // PASO 3: EJECUTAR INSERT CON ÍNDICES CORRECTOS
+    // ============================================
+    
+    // IMPORTANTE: Estos índices deben coincidir con tu Excel
+    // Índice 0 = Columna A, Índice 1 = Columna B, etc.
+    
+    $resultado = $stmt->execute([
+        trim($row[1] ?? ''),              // nombre_empresa (Columna A)
+        trim($row[2] ?? ''),              // certificado (Columna B)
+        $fechaFormateada,                 // fecha_emision (Columna C - convertida)
+        trim($row[4] ?? ''),              // categoria_producto (Columna D)
+        trim($row[5] ?? ''),              // pais_destino (Columna E)
+        trim($row[6] ?? ''),              // producto (Columna F)
+        floatval($row[7] ?? 0),           // peso_neto (Columna G) ← CORREGIDO: era 7
+        floatval($row[8] ?? 0),           // valor_fob (Columna H) ← CORREGIDO: era 7
+        trim($row[9] ?? ''),              // observaciones (Columna I)
+        trim($row[10] ?? ''),              // destinatario (Columna J)
+        trim($row[11] ?? ''),             // aduana (Columna K)
+        trim($row[12] ?? '')              // emisor (Columna L)
+    ]);
+    
+    if ($resultado) {
+        $insertados++;
+    }
+    
+} catch (Exception $e) {
+    $errores++;
+    if (count($detallesErrores) < 5) {
+        $detallesErrores[] = "Fila " . ($i + 1) . ": " . $e->getMessage();
+    }
+}
 }
 
 // ========================================

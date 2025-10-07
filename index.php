@@ -152,7 +152,7 @@ try {
 <body>
     <div class="container">
         <header>
-            <h1>🚢 Sistema de Gestión de Exportaciones</h1>
+            <h1>🚢 Sistema de Gestión de Exportaciones MAGA</h1>
             <p class="subtitle">Panel de control y administración de datos</p>
         </header>
         
