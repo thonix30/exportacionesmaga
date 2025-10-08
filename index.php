@@ -35,207 +35,165 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Gestión de Exportaciones</title>
+    <title>Sistema de Gestión de Exportaciones - MAGA</title>
     <link rel="stylesheet" href="styles.css">
-    <style>
-        /* Estilos adicionales para la tabla completa */
-        .table-wrapper {
-            overflow-x: auto;
-            margin-top: 20px;
-        }
-        
-        table {
-            min-width: 1400px;
-        }
-        
-        .btn-detalle {
-            padding: 6px 12px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-        
-        .btn-detalle:hover {
-            background: #5568d3;
-        }
-        
-        .modal-detalle {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.7);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .modal-detalle.active {
-            display: flex;
-        }
-        
-        .modal-detalle-content {
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
-            max-width: 700px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-        
-        .detalle-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .detalle-label {
-            font-weight: bold;
-            color: #666;
-        }
-        
-        .detalle-value {
-            color: #333;
-        }
-        
-        .filtros {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .filtro-item {
-            flex: 1;
-            min-width: 200px;
-        }
-        
-        .filtro-item label {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #666;
-        }
-        
-        .filtro-item select,
-        .filtro-item input {
-            width: 100%;
-            padding: 8px 12px;
-            border: 2px solid #e5e7eb;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-        
-        .btn-limpiar {
-            padding: 8px 16px;
-            background: #6b7280;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        
-        .btn-limpiar:hover {
-            background: #4b5563;
-        }
-    </style>
 </head>
 <body>
+    <div class="background-gradient"></div>
+    
     <div class="container">
-        <header>
-            <h1>🚢 Sistema de Gestión de Exportaciones MAGA</h1>
-            <p class="subtitle">Panel de control y administración de datos</p>
+        <!-- Header Mejorado -->
+        <header class="header-modern">
+            <div class="header-content">
+                <div class="header-icon">🚢</div>
+                <div>
+                    <h1 class="header-title">Sistema de Gestión de Exportaciones</h1>
+                    <p class="header-subtitle">Ministerio de Agricultura, Ganadería y Alimentación - MAGA</p>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="badge-pulse"></span>
+                Sistema en línea
+            </div>
         </header>
         
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-label">Total Registros</div>
-                <div class="stat-value"><?php echo number_format($stats['total_registros']); ?></div>
+        <!-- Estadísticas Mejoradas -->
+        <div class="stats-grid-modern">
+            <div class="stat-card-modern stat-primary">
+                <div class="stat-icon">📦</div>
+                <div class="stat-info">
+                    <div class="stat-label">Total Registros</div>
+                    <div class="stat-value"><?php echo number_format($stats['total_registros']); ?></div>
+                    <div class="stat-change">Exportaciones registradas</div>
+                </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-label">Valor FOB Total</div>
-                <div class="stat-value">$<?php echo number_format($stats['total_valor_fob'], 2); ?></div>
+            
+            <div class="stat-card-modern stat-success">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <div class="stat-label">Valor FOB Total</div>
+                    <div class="stat-value">$<?php echo number_format($stats['total_valor_fob'], 2); ?></div>
+                    <div class="stat-change">Millones en exportaciones</div>
+                </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-label">Peso Total (kg)</div>
-                <div class="stat-value"><?php echo number_format($stats['total_peso'], 2); ?></div>
+            
+            <div class="stat-card-modern stat-warning">
+                <div class="stat-icon">⚖️</div>
+                <div class="stat-info">
+                    <div class="stat-label">Peso Total</div>
+                    <div class="stat-value"><?php echo number_format($stats['total_peso'], 0); ?></div>
+                    <div class="stat-change">Kilogramos exportados</div>
+                </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-label">Empresas</div>
-                <div class="stat-value"><?php echo number_format($stats['total_empresas']); ?></div>
+            
+            <div class="stat-card-modern stat-info">
+                <div class="stat-icon">🏢</div>
+                <div class="stat-info">
+                    <div class="stat-label">Empresas</div>
+                    <div class="stat-value"><?php echo number_format($stats['total_empresas']); ?></div>
+                    <div class="stat-change">Exportadores activos</div>
+                </div>
             </div>
         </div>
         
+        <!-- Sección de Carga Mejorada -->
         <div class="main-content">
-            <div class="upload-section">
-                <div class="upload-area">
-                    <h3 style="margin-bottom: 15px;">📁 Cargar Archivo Excel</h3>
-                    <p style="color: #666; margin-bottom: 20px;">Selecciona un archivo .xlsx o .xls con los datos de exportación</p>
+            <div class="upload-section-modern">
+                <div class="upload-header">
+                    <div class="upload-icon-large">📁</div>
+                    <h3>Cargar Archivo Excel</h3>
+                    <p>Arrastra tu archivo aquí o haz clic para seleccionarlo</p>
+                </div>
+                
+                <form id="uploadForm" enctype="multipart/form-data" class="upload-form-modern">
+                    <div class="file-drop-area" id="fileDropArea">
+                        <input type="file" id="excelFile" name="excel_file" class="file-input" accept=".xlsx,.xls">
+                        <label for="excelFile" class="file-label-modern">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2"/>
+                                <line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <span class="file-label-text">Selecciona un archivo .xlsx o .xls</span>
+                        </label>
+                    </div>
                     
-                    <form id="uploadForm" enctype="multipart/form-data">
-                        <div class="file-input-wrapper">
-                            <input type="file" id="excelFile" name="excel_file" class="file-input" accept=".xlsx,.xls">
-                            <label for="excelFile" class="file-label">Seleccionar Archivo</label>
+                    <div class="file-name-modern" id="fileName"></div>
+                    
+                    <button type="submit" class="btn-upload-modern" id="uploadBtn">
+                        <span>📤 Cargar y Procesar</span>
+                    </button>
+                </form>
+                
+                <div class="loading-modern" id="loading">
+                    <div class="spinner-modern"></div>
+                    <p>Procesando archivo...</p>
+                </div>
+            </div>
+            
+            <!-- Búsqueda y Filtros Mejorados -->
+            <div class="controls-section">
+                <div class="search-section-modern">
+                    <h2 class="section-title">📋 Registros de Exportación</h2>
+                    <div class="search-and-export">
+                        <div class="search-box-modern">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+                                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                                <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <input type="text" class="search-input-modern" id="searchInput" placeholder="Buscar empresa, producto, certificado...">
+                            <button class="btn-search-modern" onclick="buscar()">Buscar</button>
                         </div>
-                        <div class="file-name" id="fileName"></div>
-                        <button type="submit" class="btn btn-success" style="margin-top: 20px;" id="uploadBtn">
-                            Cargar Datos
+                        <a href="exportar_excel.php" class="btn-export-modern">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Exportar Excel
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Filtros Avanzados -->
+                <div class="filters-modern">
+                    <div class="filter-item">
+                        <label>📅 Fecha Desde</label>
+                        <input type="date" id="fechaDesde" onchange="aplicarFiltros()">
+                    </div>
+                    <div class="filter-item">
+                        <label>📅 Fecha Hasta</label>
+                        <input type="date" id="fechaHasta" onchange="aplicarFiltros()">
+                    </div>
+                    <div class="filter-item">
+                        <label>🌍 País Destino</label>
+                        <select id="filtroPais" onchange="aplicarFiltros()">
+                            <option value="">Todos los países</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label>📦 Categoría</label>
+                        <select id="filtroCategoria" onchange="aplicarFiltros()">
+                            <option value="">Todas las categorías</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label>✍️ Emisor</label>
+                        <select id="filtroEmisor" onchange="aplicarFiltros()">
+                            <option value="">Todos los emisores</option>
+                        </select>
+                    </div>
+                    <div class="filter-item-button">
+                        <button class="btn-clear-filters" onclick="limpiarFiltros()">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Limpiar
                         </button>
-                    </form>
-                    
-                    <div class="loading" id="loading">
-                        <div class="spinner"></div>
-                        <p style="margin-top: 15px; color: #666;">Procesando archivo...</p>
                     </div>
                 </div>
             </div>
             
-            <div class="action-bar">
-                <h2 style="color: #333;">Registros de Exportación</h2>
-                <div style="display: flex; gap: 10px; align-items: center;">
-                    <div class="search-box">
-                        <input type="text" class="search-input" id="searchInput" placeholder="Buscar...">
-                        <button class="btn btn-primary" onclick="buscar()">Buscar</button>
-                    </div>
-                    <a href="exportar_excel.php" class="btn btn-success" style="white-space: nowrap;">📥 Exportar</a>
-                </div>
-            </div>
-            
-            <!-- Filtros Avanzados -->
-            <div class="filtros">
-                <div class="filtro-item">
-                    <label>País de Destino</label>
-                    <select id="filtroPais" onchange="aplicarFiltros()">
-                        <option value="">Todos</option>
-                    </select>
-                </div>
-                <div class="filtro-item">
-                    <label>Categoría</label>
-                    <select id="filtroCategoria" onchange="aplicarFiltros()">
-                        <option value="">Todas</option>
-                    </select>
-                </div>
-                <div class="filtro-item">
-                    <label>Emisor</label>
-                    <select id="filtroEmisor" onchange="aplicarFiltros()">
-                        <option value="">Todos</option>
-                    </select>
-                </div>
-                <div style="display: flex; align-items: flex-end;">
-                    <button class="btn-limpiar" onclick="limpiarFiltros()">Limpiar Filtros</button>
-                </div>
-            </div>
-            
-            <div class="table-wrapper">
+            <!-- Tabla Responsive -->
+            <div class="table-container-modern">
                 <div id="tableContainer">
                     <!-- La tabla se cargará aquí dinámicamente -->
                 </div>
@@ -243,24 +201,40 @@ try {
         </div>
     </div>
     
-    <!-- Modal de éxito -->
-    <div class="modal" id="successModal">
-        <div class="modal-content">
-            <div class="success-icon">✓</div>
-            <h2 style="margin-bottom: 15px;">¡Éxito!</h2>
-            <p id="successMessage" style="color: #666;"></p>
-            <button class="btn btn-primary" onclick="closeModal()" style="margin-top: 20px;">Cerrar</button>
+    <!-- Modal de éxito mejorado -->
+    <div class="modal-modern" id="successModal">
+        <div class="modal-content-modern">
+            <div class="success-animation">
+                <svg class="checkmark" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+            </div>
+            <h2>¡Proceso Exitoso!</h2>
+            <p id="successMessage"></p>
+            <button class="btn-modal-close" onclick="closeModal()">Cerrar</button>
         </div>
     </div>
     
-    <!-- Modal de detalle -->
-    <div class="modal-detalle" id="modalDetalle">
-        <div class="modal-detalle-content">
-            <h2 style="margin-bottom: 20px; color: #333;">📋 Detalle de Exportación</h2>
-            <div id="detalleContent"></div>
-            <button class="btn btn-primary" onclick="cerrarDetalle()" style="margin-top: 30px;">Cerrar</button>
+    <!-- Modal de detalle mejorado -->
+    <div class="modal-modern" id="modalDetalle">
+        <div class="modal-content-modern modal-detalle-large">
+            <div class="modal-header">
+                <h2>📋 Detalle de Exportación</h2>
+                <button class="btn-close-icon" onclick="cerrarDetalle()">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="detalleContent" class="detalle-content-modern"></div>
         </div>
     </div>
+    
+    <footer class="footer-modern">
+        <p>© 2025 MAGA - Ministerio de Agricultura, Ganadería y Alimentación</p>
+        <p>Sistema de Gestión de Exportaciones v1.0</p>
+    </footer>
     
     <script src="script.js"></script>
 </body>

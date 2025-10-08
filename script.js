@@ -4,7 +4,9 @@ let filtros = {
     pais: '',
     categoria: '',
     emisor: '',
-    busqueda: ''
+    busqueda: '',
+    fechaDesde: '',
+    fechaHasta: ''
 };
 
 // Manejar selección de archivo
@@ -74,7 +76,8 @@ function buscar() {
 async function cargarDatos(page = 1, search = '') {
     try {
         const searchTerm = search || filtros.busqueda || '';
-        const response = await fetch(`api.php?page=${page}&search=${encodeURIComponent(searchTerm)}&pais=${filtros.pais}&categoria=${filtros.categoria}&emisor=${filtros.emisor}`);
+        const url = `api.php?page=${page}&search=${encodeURIComponent(searchTerm)}&pais=${filtros.pais}&categoria=${filtros.categoria}&emisor=${filtros.emisor}&fechaDesde=${filtros.fechaDesde}&fechaHasta=${filtros.fechaHasta}`;
+        const response = await fetch(url);
         const data = await response.json();
         
         registrosActuales = data.records;
@@ -205,6 +208,8 @@ function aplicarFiltros() {
     filtros.pais = document.getElementById('filtroPais').value;
     filtros.categoria = document.getElementById('filtroCategoria').value;
     filtros.emisor = document.getElementById('filtroEmisor').value;
+    filtros.fechaDesde = document.getElementById('fechaDesde').value;
+    filtros.fechaHasta = document.getElementById('fechaHasta').value;
     cargarDatos(1);
 }
 
@@ -214,7 +219,9 @@ function limpiarFiltros() {
     document.getElementById('filtroCategoria').value = '';
     document.getElementById('filtroEmisor').value = '';
     document.getElementById('searchInput').value = '';
-    filtros = { pais: '', categoria: '', emisor: '', busqueda: '' };
+    document.getElementById('fechaDesde').value = '';
+    document.getElementById('fechaHasta').value = '';
+    filtros = { pais: '', categoria: '', emisor: '', busqueda: '', fechaDesde: '', fechaHasta: '' };
     cargarDatos(1);
 }
 

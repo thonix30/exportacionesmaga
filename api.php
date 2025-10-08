@@ -39,6 +39,8 @@ try {
     $filtroPais = isset($_GET['pais']) ? trim($_GET['pais']) : '';
     $filtroCategoria = isset($_GET['categoria']) ? trim($_GET['categoria']) : '';
     $filtroEmisor = isset($_GET['emisor']) ? trim($_GET['emisor']) : '';
+    $fechaDesde = isset($_GET['fechaDesde']) ? trim($_GET['fechaDesde']) : '';
+    $fechaHasta = isset($_GET['fechaHasta']) ? trim($_GET['fechaHasta']) : '';
     
     // Construir consulta SQL
     $whereConditions = [];
@@ -76,6 +78,18 @@ try {
     if (!empty($filtroEmisor)) {
         $whereConditions[] = "emisor = ?";
         $params[] = $filtroEmisor;
+    }
+    
+    // Filtro de fecha desde
+    if (!empty($fechaDesde)) {
+        $whereConditions[] = "fecha_emision >= ?";
+        $params[] = $fechaDesde;
+    }
+    
+    // Filtro de fecha hasta
+    if (!empty($fechaHasta)) {
+        $whereConditions[] = "fecha_emision <= ?";
+        $params[] = $fechaHasta;
     }
     
     $whereClause = '';
