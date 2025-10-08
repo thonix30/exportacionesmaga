@@ -102,6 +102,98 @@ body {
     border-radius: 50px;
     font-size: 13px;
     font-weight: 600;
+    position: relative;
+    cursor: pointer;
+}
+
+.user-menu {
+    position: relative;
+}
+
+.user-name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    min-width: 220px;
+    padding: 10px;
+    z-index: 1000;
+}
+
+.user-menu:hover .user-dropdown {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.user-role {
+    padding: 12px 15px;
+    background: var(--light);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 12px 15px;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin: 4px 0;
+}
+
+.dropdown-item:hover {
+    background: var(--light);
+    color: var(--primary);
+    transform: translateX(5px);
+}
+
+/* Mensajes de alerta */
+.alert {
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.alert-error {
+    background: #fee2e2;
+    border: 2px solid #ef4444;
+    color: #991b1b;
+}
+
+.alert-success {
+    background: #d1fae5;
+    border: 2px solid #10b981;
+    color: #065f46;
+}
+
+.alert-info {
+    background: #e0f2fe;
+    border: 2px solid #3b82f6;
+    color: #1e40af;
+}
+
+.alert-warning {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    color: #92400e;
 }
 
 .badge-pulse {
@@ -467,6 +559,31 @@ body {
     box-shadow: 0 5px 20px rgba(16, 185, 129, 0.3);
 }
 
+.btn-reports-modern {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-reports-modern svg {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-reports-modern:hover {
+    background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(245, 158, 11, 0.3);
+}
+
 /* ============================================
    FILTROS MODERNOS
    ============================================ */
@@ -595,20 +712,23 @@ tr:hover {
 }
 
 .btn-detalle {
-    padding: 8px 16px;
+    padding: 6px 10px;
     background: var(--primary);
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 600;
     transition: all 0.3s ease;
+    white-space: nowrap;
+    display: inline-block;
 }
 
 .btn-detalle:hover {
     background: var(--primary-dark);
     transform: scale(1.05);
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
 }
 
 /* ============================================
@@ -829,13 +949,13 @@ tr:hover {
 .footer-modern {
     text-align: center;
     padding: 30px 20px;
-    color: rgb(103, 102, 102);
+    color: white;
     margin-top: 40px;
 }
 
 .footer-modern p {
     margin: 5px 0;
-    font-size: 18px;
+    font-size: 13px;
     opacity: 0.9;
 }
 
@@ -895,6 +1015,7 @@ tr:hover {
     .search-and-export {
         flex-direction: column;
         width: 100%;
+        gap: 10px;
     }
     
     .search-box-modern {
@@ -902,7 +1023,8 @@ tr:hover {
         min-width: auto;
     }
     
-    .btn-export-modern {
+    .btn-export-modern,
+    .btn-reports-modern {
         width: 100%;
         justify-content: center;
     }
@@ -912,11 +1034,25 @@ tr:hover {
     }
     
     table {
-        font-size: 12px;
+        font-size: 11px;
+        min-width: 1200px;
     }
     
     th, td {
         padding: 10px 8px;
+    }
+    
+    th {
+        font-size: 10px;
+    }
+    
+    td {
+        font-size: 12px;
+    }
+    
+    .btn-detalle {
+        padding: 5px 8px;
+        font-size: 10px;
     }
     
     .modal-content-modern {

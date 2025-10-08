@@ -1,5 +1,11 @@
 <?php
 // ========================================
+// VERIFICAR AUTENTICACIÓN Y PERMISOS
+// ========================================
+require_once 'auth.php';
+requiereAdministrador(); // Solo administradores pueden cargar archivos
+
+// ========================================
 // CONFIGURACIÓN PARA EVITAR ERRORES HTML
 // ========================================
 error_reporting(0);

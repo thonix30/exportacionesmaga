@@ -1,4 +1,5 @@
 <?php
+require_once 'auth.php'; // Verificar autenticación
 require_once 'config.php';
 
 // Obtener estadísticas
@@ -53,7 +54,22 @@ try {
             </div>
             <div class="header-badge">
                 <span class="badge-pulse"></span>
-                Sistema en línea
+                <div class="user-menu">
+                    <span class="user-name"><?php echo getNombreUsuario(); ?></span>
+                    <div class="user-dropdown">
+                        <div class="user-role">
+                            <?php if (esAdministrador()): ?>
+                                👑 Administrador
+                            <?php else: ?>
+                                👤 Usuario
+                            <?php endif; ?>
+                        </div>
+                        <?php if (esAdministrador()): ?>
+                        <a href="usuarios.php" class="dropdown-item">👥 Gestionar Usuarios</a>
+                        <?php endif; ?>
+                        <a href="logout.php" class="dropdown-item">🚪 Cerrar Sesión</a>
+                    </div>
+                </div>
             </div>
         </header>
         
@@ -96,8 +112,9 @@ try {
             </div>
         </div>
         
-        <!-- Sección de Carga Mejorada -->
+        <!-- Sección de Carga Mejorada (Solo Administradores) -->
         <div class="main-content">
+            <?php if (puedeCargarArchivos()): ?>
             <div class="upload-section-modern">
                 <div class="upload-header">
                     <div class="upload-icon-large">📁</div>
@@ -130,6 +147,7 @@ try {
                     <p>Procesando archivo...</p>
                 </div>
             </div>
+            <?php endif; ?>
             
             <!-- Búsqueda y Filtros Mejorados -->
             <div class="controls-section">
@@ -144,6 +162,12 @@ try {
                             <input type="text" class="search-input-modern" id="searchInput" placeholder="Buscar empresa, producto, certificado...">
                             <button class="btn-search-modern" onclick="buscar()">Buscar</button>
                         </div>
+                        <a href="reportes.php" class="btn-reports-modern">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Ver Reportes
+                        </a>
                         <a href="exportar_excel.php" class="btn-export-modern">
                             <svg viewBox="0 0 24 24" fill="none">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2"/>
